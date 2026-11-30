@@ -5,13 +5,17 @@ import { useSettings } from '../context/SettingsContext'
 export default function SiteFooter() {
   const s = useSettings()
   const name = (s?.restaurant_name || 'بلدي').split(' - ')[0]
+  const logo = s?.logo || '/brand-logo.svg'
   const maps = s?.maps_link || 'https://maps.app.goo.gl/KvMyLqQM7YbGLzeQ8'
 
   return (
     <footer className="bg-ink text-cream/80">
       <div className="mx-auto max-w-6xl px-4 py-12 grid gap-8 md:grid-cols-3">
         <div>
-          <div className="font-display text-3xl font-bold text-amber mb-2">{name}</div>
+          <div className="flex items-center gap-3 mb-3">
+            <img src={logo} alt="" className="h-14 w-14 rounded-full object-contain bg-[#fffaf0] ring-1 ring-amber/50" />
+            <div className="font-display text-3xl font-bold text-amber">{name}</div>
+          </div>
           <p className="text-sm leading-7 text-cream/70 max-w-sm">
             {s?.tagline || 'طعم بلدي .. بمذاق ما بتنساه'}
           </p>
@@ -20,7 +24,7 @@ export default function SiteFooter() {
           <div className="font-display text-cream mb-2">روابط سريعة</div>
           <Link to="/" className="block hover:text-amber min-h-10 flex items-center">الرئيسية</Link>
           <Link to="/menu" className="block hover:text-amber min-h-10 flex items-center">المنيو الرقمي</Link>
-          <a href="/#offers" className="block hover:text-amber min-h-10 flex items-center">العروض</a>
+          <a href="/#offers" className="block hover:text-amber min-h-10 flex items-center">الافتتاح</a>
           <a href="/#contact" className="block hover:text-amber min-h-10 flex items-center">موقعنا</a>
         </div>
         <div className="space-y-3 text-sm">

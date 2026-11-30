@@ -28,35 +28,25 @@ export default function SiteHeader() {
     >
       <div className="mx-auto max-w-6xl px-4 py-3.5 md:py-5 flex items-center justify-between gap-3">
         <Link to="/" className="flex items-center gap-2.5 group min-h-11">
-          {settings?.logo ? (
-            <img
-              src={settings.logo}
-              alt={name}
-              className="h-12 w-auto max-w-[9.5rem] object-contain"
-            />
-          ) : (
+          <img
+            src={settings?.logo || '/brand-logo.svg'}
+            alt={name}
+            className={`h-11 w-11 md:h-12 md:w-12 rounded-full object-contain bg-[#fffaf0] ${
+              onDark ? 'ring-2 ring-amber/70' : 'ring-1 ring-[#c9a24a]/70'
+            }`}
+          />
+          <div>
             <div
-              className={`h-11 w-11 rounded-2xl font-display font-black grid place-items-center text-lg ${
-                onDark ? 'bg-amber text-ink' : 'bg-[#4b2c20] text-cream'
+              className={`font-display font-extrabold text-xl md:text-2xl tracking-tight leading-none group-hover:text-amber transition ${
+                onDark ? 'text-cream' : 'text-ink'
               }`}
             >
-              ب
+              {name}
             </div>
-          )}
-          {!settings?.logo && (
-            <div>
-              <div
-                className={`font-display font-extrabold text-xl md:text-2xl tracking-tight leading-none group-hover:text-amber transition ${
-                  onDark ? 'text-cream' : 'text-ink'
-                }`}
-              >
-                {name}
-              </div>
-              <div className={`text-[11px] tracking-wide mt-0.5 ${onDark ? 'text-cream/55' : 'text-smoke'}`}>
-                برجر وفطور
-              </div>
+            <div className={`text-[11px] tracking-wide mt-0.5 ${onDark ? 'text-cream/55' : 'text-smoke'}`}>
+              برجر وفطور
             </div>
-          )}
+          </div>
         </Link>
         <nav className="flex items-center gap-3 sm:gap-5 md:gap-7">
           <NavLink to="/" end className={linkClass}>

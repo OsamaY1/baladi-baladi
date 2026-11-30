@@ -1,17 +1,59 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 120" role="img" aria-label="بلدي بلدي">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="بلدي">
   <defs>
-    <linearGradient id="badge" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#5a3824"/>
-      <stop offset="100%" stop-color="#3d2416"/>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e8c97a"/>
+      <stop offset="55%" stop-color="#c9a24a"/>
+      <stop offset="100%" stop-color="#a88432"/>
     </linearGradient>
+    <radialGradient id="plate" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#fffaf0"/>
+      <stop offset="100%" stop-color="#f0e4cf"/>
+    </radialGradient>
   </defs>
-  <rect x="8" y="12" width="264" height="96" rx="22" fill="url(#badge)"/>
-  <g transform="translate(228,28)" fill="#6f9b3c">
-    <ellipse cx="8" cy="18" rx="5" ry="7" fill="#1f1a17" transform="rotate(-18 8 18)"/>
-    <ellipse cx="20" cy="28" rx="5" ry="7" fill="#1f1a17" transform="rotate(12 20 28)"/>
-    <path d="M12 8c8 4 14 14 14 26-10-2-18-10-20-20 4-2 6-4 6-6z" opacity="0.95"/>
-    <path d="M26 10c6 8 6 18 2 26-8-4-12-12-10-22 3-2 6-3 8-4z" opacity="0.85"/>
+
+  <!-- outer gold ring -->
+  <circle cx="120" cy="120" r="116" fill="url(#ring)"/>
+  <circle cx="120" cy="120" r="108" fill="url(#plate)"/>
+  <circle cx="120" cy="120" r="102" fill="none" stroke="#d4b56a" stroke-width="1.5" opacity="0.7"/>
+
+  <!-- burger mark -->
+  <g transform="translate(120,42)">
+    <ellipse cx="0" cy="0" rx="18" ry="7" fill="#c47a2b"/>
+    <rect x="-16" y="2" width="32" height="5" rx="2" fill="#6f9b3c"/>
+    <rect x="-15" y="8" width="30" height="4" rx="1.5" fill="#8b4518"/>
+    <ellipse cx="0" cy="16" rx="16" ry="6" fill="#d4a04a"/>
   </g>
-  <text x="140" y="58" text-anchor="middle" fill="#fff7ea" font-family="Cairo, Tahoma, sans-serif" font-size="34" font-weight="800">بلدي بلدي</text>
-  <text x="140" y="88" text-anchor="middle" fill="#f0d7a8" font-family="Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="3">BALADI BALADI</text>
+
+  <!-- olive branch left -->
+  <g transform="translate(42,95)" fill="#4f7a32">
+    <path d="M8 40c18-22 34-28 48-30" fill="none" stroke="#4f7a32" stroke-width="2.2" stroke-linecap="round"/>
+    <ellipse cx="18" cy="22" rx="7" ry="4" transform="rotate(-35 18 22)"/>
+    <ellipse cx="32" cy="14" rx="7" ry="4" transform="rotate(-20 32 14)"/>
+    <ellipse cx="46" cy="10" rx="6.5" ry="3.5" transform="rotate(-8 46 10)"/>
+    <circle cx="22" cy="34" r="3.2" fill="#2a241c"/>
+    <circle cx="36" cy="26" r="3" fill="#2a241c"/>
+  </g>
+
+  <!-- wheat right -->
+  <g transform="translate(148,88)" fill="#c9a24a">
+    <path d="M8 42c8-20 18-32 34-40" fill="none" stroke="#c9a24a" stroke-width="2.2" stroke-linecap="round"/>
+    <ellipse cx="20" cy="18" rx="5" ry="9" transform="rotate(25 20 18)"/>
+    <ellipse cx="30" cy="12" rx="5" ry="9" transform="rotate(35 30 12)"/>
+    <ellipse cx="38" cy="8" rx="4.5" ry="8" transform="rotate(42 38 8)"/>
+    <ellipse cx="14" cy="28" rx="4.5" ry="8" transform="rotate(18 14 28)"/>
+  </g>
+
+  <!-- brand name -->
+  <text x="120" y="128" text-anchor="middle" fill="#1c1612" font-family="Cairo, Tahoma, sans-serif" font-size="52" font-weight="800">بلدي</text>
+  <text x="120" y="156" text-anchor="middle" fill="#8a6a2f" font-family="Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="3.5">BALADI</text>
+
+  <!-- bottom food dots -->
+  <g transform="translate(120,186)">
+    <circle cx="-28" cy="0" r="9" fill="#f3e6d2" stroke="#c9a24a" stroke-width="1"/>
+    <circle cx="0" cy="2" r="11" fill="#f7efe0" stroke="#c9a24a" stroke-width="1"/>
+    <circle cx="28" cy="0" r="9" fill="#f3e6d2" stroke="#c9a24a" stroke-width="1"/>
+    <circle cx="0" cy="0" r="3.5" fill="#c9a24a" opacity="0.85"/>
+    <circle cx="-28" cy="-1" r="2.5" fill="#6f9b3c"/>
+    <circle cx="28" cy="-1" r="2.5" fill="#8b4518"/>
+  </g>
 </svg>
