@@ -9,7 +9,7 @@ export default function MenuPage() {
   const [categories, setCategories] = useState([])
   const [active, setActive] = useState(null)
   const [loading, setLoading] = useState(true)
-  const brand = (settings?.restaurant_name || 'بلدي').split(' - ')[0]
+  const brand = (settings?.restaurant_name || 'بلدي بلدي').split(' - ')[0]
 
   useEffect(() => {
     setLoading(true)
@@ -26,13 +26,13 @@ export default function MenuPage() {
   useEffect(() => {
     const hash = window.location.hash
     if (hash.startsWith('#cat-')) {
-      const id = Number(hash.replace('#cat-', ''))
-      if (id) setActive(id)
+      const id = hash.replace('#cat-', '')
+      if (id && categories.some((c) => String(c.id) === id)) setActive(id)
     }
   }, [categories])
 
   const activeCategory = useMemo(
-    () => categories.find((c) => c.id === active),
+    () => categories.find((c) => String(c.id) === String(active)),
     [categories, active]
   )
 
@@ -40,7 +40,7 @@ export default function MenuPage() {
     <div className="bg-cream min-h-screen pb-20 overflow-x-hidden">
       <div className="mx-auto max-w-lg px-4 pt-6">
         <div className="text-center mb-5">
-          <p className="text-ember text-xs font-bold tracking-[0.25em] mb-1">BALADI</p>
+          <p className="text-ember text-xs font-bold tracking-[0.25em] mb-1">BALADI BALADI</p>
           <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-ink">منيو {brand}</h1>
           <p className="text-smoke text-sm mt-1.5 leading-6">{settings?.tagline || 'طعم بلدي .. بمذاق ما بتنساه'}</p>
         </div>
@@ -57,7 +57,7 @@ export default function MenuPage() {
                   window.history.replaceState(null, '', `#cat-${cat.id}`)
                 }}
                 className={`shrink-0 min-h-11 px-4 py-2.5 rounded-full text-sm font-bold transition active:scale-[0.97] ${
-                  active === cat.id
+                  String(active) === String(cat.id)
                     ? 'bg-ink text-cream shadow-sm'
                     : 'bg-white text-ink border border-cream-muted'
                 }`}
@@ -110,10 +110,23 @@ export default function MenuPage() {
                   <div className="flex-1 min-w-0 py-0.5">
                     <div className="flex items-start justify-between gap-2">
                       <h3 className="font-display font-bold text-[15px] sm:text-base leading-snug">{item.name_ar}</h3>
-                      <span className="text-ember font-bold text-sm whitespace-nowrap">{item.price} د.أ</span>
+                      <div className="text-left shrink-0">
+                        {item.meal_price != null && item.meal_price !== '' ? (
+                          <>
+                            <div className="text-ember font-bold text-sm whitespace-nowrap">
+                              {item.price} د.أ <span className="text-[10px] text-smoke font-semibold">سندويش</span>
+                            </div>
+                            <div className="text-ember/90 font-bold text-xs whitespace-nowrap mt-0.5">
+                              {item.meal_price} د.أ <span className="text-[10px] text-smoke font-semibold">وجبة</span>
+                            </div>
+                          </>
+                        ) : (
+                          <span className="text-ember font-bold text-sm whitespace-nowrap">{item.price} د.أ</span>
+                        )}
+                      </div>
                     </div>
                     {item.description_ar && (
-                      <p className="text-smoke text-xs leading-5 mt-1 line-clamp-2">{item.description_ar}</p>
+                      <p className="text-smoke text-xs leading-5 mt-1 line-clamp-3 whitespace-pre-line">{item.description_ar}</p>
                     )}
                     <div className="flex flex-wrap gap-1 mt-2">
                       {item.is_popular && (

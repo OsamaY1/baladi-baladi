@@ -34,7 +34,7 @@ export default function HomePage() {
   const featured = items.filter((x) => x.is_popular || x.is_recommended).slice(0, 6)
   const featuredAd = ads[0]
   const hours = settings?.working_hours || {}
-  const brand = (settings?.restaurant_name || 'بلدي').split(' - ')[0]
+  const brand = (settings?.restaurant_name || 'بلدي بلدي').split(' - ')[0]
   const mapsLink = settings?.maps_link || MAPS_FALLBACK
   const mapsEmbed = settings?.maps_embed_url || EMBED_FALLBACK
 
@@ -59,18 +59,24 @@ export default function HomePage() {
             transition={{ duration: 0.75, ease: 'easeOut' }}
             className="max-w-2xl"
           >
-            <div className="inline-flex items-center gap-3 mb-7">
+            <div className="mb-7">
               {settings?.logo ? (
-                <img src={settings.logo} alt="" className="h-16 w-16 rounded-full object-cover ring-2 ring-amber shadow-lg" />
+                <img
+                  src={settings.logo}
+                  alt={brand}
+                  className="h-20 md:h-28 w-auto max-w-[16rem] object-contain drop-shadow-lg"
+                />
               ) : (
-                <div className="h-16 w-16 rounded-full bg-amber text-ink font-display font-black text-3xl grid place-items-center shadow-lg shadow-amber/30">
-                  ب
+                <div className="inline-flex items-center gap-4">
+                  <div className="h-16 w-16 rounded-2xl bg-[#4b2c20] text-cream font-display font-black text-3xl grid place-items-center shadow-lg ring-2 ring-amber/60">
+                    ب
+                  </div>
+                  <div>
+                    <p className="text-amber text-xs md:text-sm font-bold tracking-[0.2em] mb-1">BALADI BALADI</p>
+                    <h1 className="font-display text-4xl md:text-6xl font-extrabold text-cream leading-none">{brand}</h1>
+                  </div>
                 </div>
               )}
-              <div>
-                <p className="text-amber text-xs md:text-sm font-bold tracking-[0.2em] mb-1">BALADI</p>
-                <h1 className="font-display text-5xl md:text-7xl font-extrabold text-cream leading-none">{brand}</h1>
-              </div>
             </div>
             <p className="font-display text-2xl md:text-3xl text-cream/95 font-semibold mb-3">
               {settings?.hero_headline || settings?.tagline || 'طعم بلدي بمذاق ما بتنساه'}

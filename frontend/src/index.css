@@ -7,10 +7,12 @@
   --color-ink-soft: #2a221c;
   --color-amber: #d4a04a;
   --color-amber-bright: #e8b85a;
-  --color-cream: #faf4ea;
-  --color-cream-muted: #ebe2d4;
+  --color-cream: #f7f0e4;
+  --color-cream-muted: #e6dccb;
   --color-smoke: #8a7d6f;
-  --color-ember: #c45c2a;
+  --color-ember: #b4531e;
+  --color-olive: #6f9b3c;
+  --color-bark: #4b2c20;
 }
 
 html {
