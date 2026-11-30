@@ -5,7 +5,7 @@ export default function SiteHeader() {
   const settings = useSettings()
   const { pathname } = useLocation()
   const onDark = pathname === '/'
-  const name = (settings?.restaurant_name || 'بلدي').split(' - ')[0]
+  const name = (settings?.restaurant_name || 'بلدي بلدي').split(' - ')[0]
 
   const linkClass = ({ isActive }) =>
     `text-sm md:text-base font-medium transition min-h-11 inline-flex items-center px-1 ${
@@ -28,21 +28,13 @@ export default function SiteHeader() {
     >
       <div className="mx-auto max-w-6xl px-4 py-3.5 md:py-5 flex items-center justify-between gap-3">
         <Link to="/" className="flex items-center gap-2.5 group min-h-11">
-          {settings?.logo ? (
-            <img
-              src={settings.logo}
-              alt={name}
-              className="h-11 w-11 rounded-full object-cover ring-2 ring-amber/70"
-            />
-          ) : (
-            <div
-              className={`h-11 w-11 rounded-full font-display font-black grid place-items-center text-lg ${
-                onDark ? 'bg-amber text-ink' : 'bg-ink text-amber'
-              }`}
-            >
-              ب
-            </div>
-          )}
+          <img
+            src={settings?.logo || '/brand-logo.svg'}
+            alt={name}
+            className={`h-11 w-11 md:h-12 md:w-12 rounded-full object-contain bg-[#fffaf0] ${
+              onDark ? 'ring-2 ring-amber/70' : 'ring-1 ring-[#c9a24a]/70'
+            }`}
+          />
           <div>
             <div
               className={`font-display font-extrabold text-xl md:text-2xl tracking-tight leading-none group-hover:text-amber transition ${

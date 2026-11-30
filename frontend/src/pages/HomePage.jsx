@@ -8,6 +8,23 @@ import { useSettings } from '../context/SettingsContext'
 const MAPS_FALLBACK = 'https://maps.app.goo.gl/KvMyLqQM7YbGLzeQ8'
 const EMBED_FALLBACK = 'https://www.google.com/maps?q=32.5234797,35.901023&hl=ar&z=18&output=embed'
 
+const OPENING_FALLBACK = [
+  {
+    id: 'opening-1',
+    title_ar: 'دعوة عامة — الافتتاح الرسمي',
+    description_ar: 'الثلاثاء 1/12/2026 · الساعة 4:00 عصراً · إربد - شارع البترا',
+    image: '/opening-invite-1.jpg',
+    cta_link: '/#contact',
+  },
+  {
+    id: 'opening-2',
+    title_ar: 'دعوة حفل الافتتاح',
+    description_ar: 'برجر بلدي وفطور بلدي · إربد - البترا - إشارة الصريح',
+    image: '/opening-invite-2.jpg',
+    cta_link: '/#contact',
+  },
+]
+
 export default function HomePage() {
   const settings = useSettings()
   const [categories, setCategories] = useState([])
@@ -34,7 +51,7 @@ export default function HomePage() {
   const featured = items.filter((x) => x.is_popular || x.is_recommended).slice(0, 6)
   const featuredAd = ads[0]
   const hours = settings?.working_hours || {}
-  const brand = (settings?.restaurant_name || 'بلدي').split(' - ')[0]
+  const brand = (settings?.restaurant_name || 'بلدي بلدي').split(' - ')[0]
   const mapsLink = settings?.maps_link || MAPS_FALLBACK
   const mapsEmbed = settings?.maps_embed_url || EMBED_FALLBACK
 
@@ -59,17 +76,15 @@ export default function HomePage() {
             transition={{ duration: 0.75, ease: 'easeOut' }}
             className="max-w-2xl"
           >
-            <div className="inline-flex items-center gap-3 mb-7">
-              {settings?.logo ? (
-                <img src={settings.logo} alt="" className="h-16 w-16 rounded-full object-cover ring-2 ring-amber shadow-lg" />
-              ) : (
-                <div className="h-16 w-16 rounded-full bg-amber text-ink font-display font-black text-3xl grid place-items-center shadow-lg shadow-amber/30">
-                  ب
-                </div>
-              )}
+            <div className="mb-7 inline-flex items-center gap-4">
+              <img
+                src={settings?.logo || '/brand-logo.svg'}
+                alt={brand}
+                className="h-24 w-24 md:h-28 md:w-28 rounded-full object-contain bg-[#fffaf0]/80 ring-2 ring-amber/70 shadow-xl"
+              />
               <div>
-                <p className="text-amber text-xs md:text-sm font-bold tracking-[0.2em] mb-1">BALADI</p>
-                <h1 className="font-display text-5xl md:text-7xl font-extrabold text-cream leading-none">{brand}</h1>
+                <p className="text-amber text-xs md:text-sm font-bold tracking-[0.22em] mb-1">BALADI</p>
+                <h1 className="font-display text-4xl md:text-6xl font-extrabold text-cream leading-none">{brand}</h1>
               </div>
             </div>
             <p className="font-display text-2xl md:text-3xl text-cream/95 font-semibold mb-3">
@@ -232,35 +247,40 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="offers" className="py-14 md:py-20 bg-ink text-cream">
+      <section id="offers" className="py-14 md:py-20 bg-[#1f1a14] text-cream">
         <div className="mx-auto max-w-6xl px-4">
-          <h2 className="font-display text-3xl md:text-4xl font-extrabold mb-2">عروض خاصة</h2>
-          <p className="text-cream/60 mb-8">عروضنا النشطة حالياً</p>
-          {offers.length === 0 ? (
-            <p className="text-cream/50 border border-dashed border-cream/20 rounded-2xl p-8 text-center">
-              لا توجد عروض منشورة حالياً — يمكن إضافتها من لوحة التحكم.
+          <div className="text-center mb-8 md:mb-10">
+            <p className="text-amber text-xs font-bold tracking-[0.25em] mb-2">GRAND OPENING</p>
+            <h2 className="font-display text-3xl md:text-4xl font-extrabold mb-2">الافتتاح الرسمي</h2>
+            <p className="text-cream/65 max-w-xl mx-auto leading-7">
+              الثلاثاء 1/12/2026 · الساعة 4:00 عصراً · إربد — شارع البترا
             </p>
-          ) : (
-            <div className="grid md:grid-cols-2 gap-4 md:gap-5">
-              {offers.map((offer) => (
-                <div
-                  key={offer.id}
-                  className="rounded-2xl border border-amber/25 bg-ink-soft overflow-hidden flex flex-col sm:flex-row"
-                >
-                  {offer.image && (
-                    <img src={offer.image} alt="" className="sm:w-44 h-40 sm:h-auto object-cover" loading="lazy" />
+          </div>
+          <div className="grid md:grid-cols-2 gap-5 md:gap-6">
+            {(offers.length ? offers : OPENING_FALLBACK).map((offer) => (
+              <article
+                key={offer.id}
+                className="rounded-2xl overflow-hidden border border-amber/30 bg-[#2a221c] shadow-lg shadow-black/20"
+              >
+                {offer.image && (
+                  <a href={offer.cta_link || '/#contact'} className="block group">
+                    <img
+                      src={offer.image}
+                      alt={offer.title_ar || 'دعوة الافتتاح'}
+                      className="w-full aspect-[4/5] object-cover object-top group-hover:scale-[1.01] transition duration-500"
+                      loading="lazy"
+                    />
+                  </a>
+                )}
+                <div className="p-4 sm:p-5">
+                  <h3 className="font-display text-lg sm:text-xl font-bold text-amber mb-1">{offer.title_ar}</h3>
+                  {offer.description_ar && (
+                    <p className="text-sm text-cream/70 leading-6 whitespace-pre-line">{offer.description_ar}</p>
                   )}
-                  <div className="p-5 flex-1">
-                    <div className="font-display text-xl font-bold text-amber mb-1">{offer.title_ar}</div>
-                    <p className="text-sm text-cream/70 leading-6 mb-3">{offer.description_ar}</p>
-                    {offer.discount_percent != null && (
-                      <span className="text-xs bg-ember px-2.5 py-1 rounded-full">خصم {offer.discount_percent}%</span>
-                    )}
-                  </div>
                 </div>
-              ))}
-            </div>
-          )}
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 

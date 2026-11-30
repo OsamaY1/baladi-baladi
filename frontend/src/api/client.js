@@ -40,6 +40,7 @@ function mapItem(row) {
     ...mapRow(row),
     image: row.image_url || row.image || null,
     price: row.price != null ? String(row.price) : row.price,
+    meal_price: row.meal_price != null && row.meal_price !== '' ? String(row.meal_price) : null,
   }
 }
 
@@ -381,11 +382,13 @@ function normalizeCat(body) {
 
 function normalizeItem(body) {
   const b = fromFormData(body)
+  const mealRaw = b.meal_price
   return {
     category_id: String(b.category ?? b.category_id ?? ''),
     name_ar: b.name_ar,
     description_ar: b.description_ar || '',
     price: Number(b.price || 0),
+    meal_price: mealRaw === '' || mealRaw == null ? null : Number(mealRaw),
     image_url: b.image_url || '',
     is_popular: truthy(b.is_popular),
     is_recommended: truthy(b.is_recommended),
